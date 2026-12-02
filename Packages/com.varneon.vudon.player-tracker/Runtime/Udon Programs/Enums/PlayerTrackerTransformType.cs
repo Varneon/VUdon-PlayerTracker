@@ -11,14 +11,7 @@
         HandRight,
         IndexFingerLeft,
         IndexFingerRight,
-        Hips,
         FootLeft,
-        FootRight,
-        ToesLeft,
-        ToesRight,
-        ElbowLeft,
-        ElbowRight,
-        KneeLeft,
-        KneeRight
+        FootRight
     }
 }
