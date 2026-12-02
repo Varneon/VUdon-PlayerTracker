@@ -1,7 +1,7 @@
 {
   "name": "com.varneon.vudon.player-tracker",
   "displayName": "VUdon - Player Tracker",
-  "version": "0.2.0-alpha.9",
+  "version": "0.2.0-alpha.10",
   "unity": "2022.3",
   "unityRelease": "6f1",
   "description": "Tracker prefab for providing tracked transforms on the local player's TrackingData or bones",
@@ -13,13 +13,13 @@
   "dependencies": {
     "com.vrchat.worlds": "3.4.0",
     "com.varneon.vudon.editors": "0.2.0",
-    "com.varneon.vudon.logger": "0.3.0",
+    "com.varneon.vudon.logger": "0.5.0",
     "com.varneon.vudon.player-scale-utility": "0.1.2"
   },
   "vpmDependencies": {
     "com.vrchat.worlds": ">=3.4.0 <4.0.0",
-    "com.varneon.vudon.editors": ">=0.2.0-alpha.1",
-    "com.varneon.vudon.logger": ">=0.3.0",
+    "com.varneon.vudon.editors": ">=0.2.0",
+    "com.varneon.vudon.logger": ">=0.5.0",
     "com.varneon.vudon.player-scale-utility": ">=0.1.2-beta.1"
   }
 }
