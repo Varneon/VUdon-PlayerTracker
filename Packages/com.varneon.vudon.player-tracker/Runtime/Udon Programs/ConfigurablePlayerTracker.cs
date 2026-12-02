@@ -748,7 +748,7 @@ namespace Varneon.VUdon.PlayerTracker
         [UnityEditor.Callbacks.PostProcessScene(-1)]
         private static void InitializeTrackersOnBuild()
         {
-            foreach (ConfigurablePlayerTracker tracker in FindObjectsOfType<ConfigurablePlayerTracker>(true))
+            foreach (ConfigurablePlayerTracker tracker in FindObjectsByType<ConfigurablePlayerTracker>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             {
                 tracker.InitializeOnBuild();
             }
