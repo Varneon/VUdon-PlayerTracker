@@ -202,6 +202,7 @@ namespace Varneon.VUdon.PlayerTracker
             hasLeftLittleProximal,
             hasRightLittleProximal;
 
+        [SerializeField, HideInInspector]
         private bool smoothHeadRotation;
 
         private VRCPlayerApi localPlayer;
