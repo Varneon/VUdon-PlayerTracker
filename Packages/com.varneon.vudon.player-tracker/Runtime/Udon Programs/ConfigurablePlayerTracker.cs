@@ -182,7 +182,7 @@ namespace Varneon.VUdon.PlayerTracker
         [SerializeField, HideInInspector]
         private LineRenderer[] visualizers;
 
-        private Quaternion lastHeadProxyRotation;
+        private Quaternion lastHeadProxyRotation = Quaternion.identity;
 
         private Vector3 vector3Temp;
 
