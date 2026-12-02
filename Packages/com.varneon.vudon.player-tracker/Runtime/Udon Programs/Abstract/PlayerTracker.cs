@@ -137,16 +137,16 @@ namespace Varneon.VUdon.PlayerTracker.Abstract
         /// <param name="type">Type of tracking transform</param>
         /// <returns></returns>
         [PublicAPI]
-        public Transform _GetTrackerTransform(TrackingTransformType type)
+        public Transform _GetTrackerTransform(TrackerTransformType type)
         {
             switch (type)
             {
-                case TrackingTransformType.HeadRaw: return headTracker;
-                case TrackingTransformType.HeadSmooth: return headProxy;
-                case TrackingTransformType.HandLeft: return leftHandTracker;
-                case TrackingTransformType.HandRight: return rightHandTracker;
-                case TrackingTransformType.IndexFingerLeft: return leftIndexFingerTracker;
-                case TrackingTransformType.IndexFingerRight: return rightIndexFingerTracker;
+                case TrackerTransformType.HeadRaw: return headTracker;
+                case TrackerTransformType.HeadSmooth: return headProxy;
+                case TrackerTransformType.HandLeft: return leftHandTracker;
+                case TrackerTransformType.HandRight: return rightHandTracker;
+                case TrackerTransformType.IndexFingerLeft: return leftIndexFingerTracker;
+                case TrackerTransformType.IndexFingerRight: return rightIndexFingerTracker;
                 default: return null;
             }
         }

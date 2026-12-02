@@ -604,19 +604,20 @@ namespace Varneon.VUdon.PlayerTracker
         }
 
         [PublicAPI]
-        public bool TryGetTracker(TrackerType type, out Transform tracker)
+        public bool TryGetTracker(TrackerTransformType type, out Transform tracker)
         {
             switch (type)
             {
-                case TrackerType.Head: tracker = headTracker; break;
-                case TrackerType.HandLeft: tracker = leftHandTracker; break;
-                case TrackerType.HandRight: tracker = rightHandTracker; break;
-                case TrackerType.IndexFingerLeft: tracker = leftIndexFingerTracker; break;
-                case TrackerType.IndexFingerRight: tracker = rightIndexFingerTracker; break;
-                case TrackerType.FootLeft: tracker = leftFootTracker; break;
-                case TrackerType.FootRight: tracker = rightFootTracker; break;
+                case TrackerTransformType.HeadRaw: tracker = headTracker; break;
+                case TrackerTransformType.HeadSmooth: tracker = headTrackerSmoothedProxy; break;
+                case TrackerTransformType.HandLeft: tracker = leftHandTracker; break;
+                case TrackerTransformType.HandRight: tracker = rightHandTracker; break;
+                case TrackerTransformType.IndexFingerLeft: tracker = leftIndexFingerTracker; break;
+                case TrackerTransformType.IndexFingerRight: tracker = rightIndexFingerTracker; break;
+                case TrackerTransformType.FootLeft: tracker = leftFootTracker; break;
+                case TrackerTransformType.FootRight: tracker = rightFootTracker; break;
                 default:
-                    Debug.LogWarningFormat("{0}TrackerType '<color=#FEDCBA>{1}</color>' is not compatible with ConfigurablePlayerTracker!", LOG_PREFIX, type);
+                    Debug.LogWarningFormat("{0}TrackingTransformType '<color=#FEDCBA>{1}</color>' is not compatible with ConfigurablePlayerTracker!", LOG_PREFIX, type);
                     tracker = null;
                     break;
             }

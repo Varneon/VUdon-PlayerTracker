@@ -7,7 +7,7 @@ namespace Varneon.VUdon.PlayerTracker
     [ExcludeFromPreset]
     public class ConfigurablePlayerTrackerParentOnBuild : MonoBehaviour
     {
-        public TrackerType Tracker;
+        public TrackerTransformType Tracker;
 
         public Vector3 LocalPosition;
 

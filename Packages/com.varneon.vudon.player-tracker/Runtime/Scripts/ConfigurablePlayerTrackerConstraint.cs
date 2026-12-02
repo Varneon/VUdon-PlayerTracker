@@ -18,7 +18,7 @@ namespace Varneon.VUdon.PlayerTracker
         private Behaviour constraint;
 
         [FormerlySerializedAs("trackerType")]
-        public TrackerType TrackerType;
+        public TrackerTransformType TrackerType;
 
         private void OnValidate()
         {

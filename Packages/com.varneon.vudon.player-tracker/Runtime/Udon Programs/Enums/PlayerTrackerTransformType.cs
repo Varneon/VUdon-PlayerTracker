@@ -3,7 +3,7 @@
     /// <summary>
     /// Type of tracking transform for parenting objects
     /// </summary>
-    public enum TrackingTransformType
+    public enum TrackerTransformType
     {
         HeadRaw,
         HeadSmooth,
