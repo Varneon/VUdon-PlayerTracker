@@ -20,6 +20,9 @@ namespace Varneon.VUdon.PlayerTracker
         [FormerlySerializedAs("trackerType")]
         public TrackerTransformType TrackerType;
 
+        [Range(0f, 1f)]
+        public float Weight = 1f;
+
         private void OnValidate()
         {
             if(constraint == null || constraint is IConstraint) { return; }

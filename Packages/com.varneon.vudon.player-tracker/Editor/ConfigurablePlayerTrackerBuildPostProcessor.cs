@@ -39,7 +39,7 @@ namespace Varneon.VUdon.PlayerTracker.Editor
                     continue;
                 }
 
-                constraint.Constraint.AddSource(new ConstraintSource() { sourceTransform = tracker, weight = 1f });
+                constraint.Constraint.AddSource(new ConstraintSource() { sourceTransform = tracker, weight = constraint.Weight });
 
                 Object.DestroyImmediate(constraint);
             }
