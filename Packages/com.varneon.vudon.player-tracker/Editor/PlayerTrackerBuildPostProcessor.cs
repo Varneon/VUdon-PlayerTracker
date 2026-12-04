@@ -7,23 +7,23 @@ using UnityEngine;
 
 namespace Varneon.VUdon.PlayerTracker.Editor
 {
-    public static class ConfigurablePlayerTrackerBuildPostProcessor
+    public static class PlayerTrackerBuildPostProcessor
     {
         [UsedImplicitly]
         [PostProcessScene(-1)]
-        private static void PostProcessConfigurablePlayerTrackerOnBuild()
+        private static void PostProcessPlayerTrackerOnBuild()
         {
             GameObject[] sceneRoots = SceneManager.GetActiveScene().GetRootGameObjects();
 
-            ConfigurablePlayerTracker playerTracker = sceneRoots.SelectMany(r => r.GetComponentsInChildren<ConfigurablePlayerTracker>(true)).FirstOrDefault();
+            PlayerTracker playerTracker = sceneRoots.SelectMany(r => r.GetComponentsInChildren<PlayerTracker>(true)).FirstOrDefault();
 
             if (playerTracker == null) { return; }
 
-            foreach (ConfigurablePlayerTrackerConstraint constraint in sceneRoots.SelectMany(r => r.GetComponentsInChildren<ConfigurablePlayerTrackerConstraint>(true)))
+            foreach (PlayerTrackerConstraint constraint in sceneRoots.SelectMany(r => r.GetComponentsInChildren<PlayerTrackerConstraint>(true)))
             {
                 if (constraint.Constraint == null)
                 {
-                    Debug.LogError("[<color=#ABC>VUdon</color>][<color=#FF9600>ConfigurablePlayerTracker</color>] Constraint hasn't been assigned to ConfigurablePlayerTrackerConstraint!", constraint.gameObject);
+                    Debug.LogError("[<color=#ABC>VUdon</color>][<color=#FF9600>PlayerTracker</color>] Constraint hasn't been assigned to PlayerTrackerConstraint!", constraint.gameObject);
 
                     Object.DestroyImmediate(constraint);
 
@@ -32,7 +32,7 @@ namespace Varneon.VUdon.PlayerTracker.Editor
 
                 if (!playerTracker.TryGetTracker(constraint.TrackerType, out Transform tracker))
                 {
-                    Debug.LogErrorFormat(constraint.gameObject, "[<color=#ABC>VUdon</color>][<color=#FF9600>ConfigurablePlayerTracker</color>] Unable to get tracker of type '<color=#FEDCBA>{0}</color>' from ConfigurablePlayerTracker!", constraint.TrackerType);
+                    Debug.LogErrorFormat(constraint.gameObject, "[<color=#ABC>VUdon</color>][<color=#FF9600>PlayerTracker</color>] Unable to get tracker of type '<color=#FEDCBA>{0}</color>' from PlayerTracker!", constraint.TrackerType);
 
                     Object.DestroyImmediate(constraint);
 
@@ -44,11 +44,11 @@ namespace Varneon.VUdon.PlayerTracker.Editor
                 Object.DestroyImmediate(constraint);
             }
 
-            foreach (ConfigurablePlayerTrackerVRCConstraint constraint in sceneRoots.SelectMany(r => r.GetComponentsInChildren<ConfigurablePlayerTrackerVRCConstraint>(true)))
+            foreach (PlayerTrackerVRCConstraint constraint in sceneRoots.SelectMany(r => r.GetComponentsInChildren<PlayerTrackerVRCConstraint>(true)))
             {
                 if (constraint.Constraint == null)
                 {
-                    Debug.LogError("[<color=#ABC>VUdon</color>][<color=#FF9600>ConfigurablePlayerTracker</color>] Constraint hasn't been assigned to ConfigurablePlayerTrackerVRCConstraint!", constraint.gameObject);
+                    Debug.LogError("[<color=#ABC>VUdon</color>][<color=#FF9600>PlayerTracker</color>] Constraint hasn't been assigned to PlayerTrackerVRCConstraint!", constraint.gameObject);
 
                     Object.DestroyImmediate(constraint);
 
@@ -57,7 +57,7 @@ namespace Varneon.VUdon.PlayerTracker.Editor
 
                 if (!playerTracker.TryGetTracker(constraint.TrackerType, out Transform tracker))
                 {
-                    Debug.LogErrorFormat(constraint.gameObject, "[<color=#ABC>VUdon</color>][<color=#FF9600>ConfigurablePlayerTracker</color>] Unable to get tracker of type '<color=#FEDCBA>{0}</color>' from ConfigurablePlayerTracker!", constraint.TrackerType);
+                    Debug.LogErrorFormat(constraint.gameObject, "[<color=#ABC>VUdon</color>][<color=#FF9600>PlayerTracker</color>] Unable to get tracker of type '<color=#FEDCBA>{0}</color>' from PlayerTracker!", constraint.TrackerType);
 
                     Object.DestroyImmediate(constraint);
 
@@ -69,11 +69,11 @@ namespace Varneon.VUdon.PlayerTracker.Editor
                 Object.DestroyImmediate(constraint);
             }
 
-            foreach (ConfigurablePlayerTrackerParentOnBuild constraint in sceneRoots.SelectMany(r => r.GetComponentsInChildren<ConfigurablePlayerTrackerParentOnBuild>(true)))
+            foreach (PlayerTrackerParentOnBuild constraint in sceneRoots.SelectMany(r => r.GetComponentsInChildren<PlayerTrackerParentOnBuild>(true)))
             {
                 if (!playerTracker.TryGetTracker(constraint.Tracker, out Transform tracker))
                 {
-                    Debug.LogErrorFormat(constraint.gameObject, "[<color=#ABC>VUdon</color>][<color=#FF9600>ConfigurablePlayerTracker</color>] Unable to get tracker of type '<color=#FEDCBA>{0}</color>' from ConfigurablePlayerTracker!", constraint.Tracker);
+                    Debug.LogErrorFormat(constraint.gameObject, "[<color=#ABC>VUdon</color>][<color=#FF9600>PlayerTracker</color>] Unable to get tracker of type '<color=#FEDCBA>{0}</color>' from PlayerTracker!", constraint.Tracker);
 
                     Object.DestroyImmediate(constraint);
 

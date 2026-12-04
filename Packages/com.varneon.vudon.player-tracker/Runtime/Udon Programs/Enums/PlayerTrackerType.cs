@@ -6,7 +6,7 @@ namespace Varneon.VUdon.PlayerTracker
     /// Type of tracker used by <see cref="InteractTracker"/>, <see cref="TouchReceiver"/> detects the type of the tracker.
     /// </summary>
     /// <remarks>
-    /// NOTE: This is different from <see cref="TrackerTransformType"/> used by <see cref="ConfigurablePlayerTracker"/> for supported types of tracking Transforms
+    /// NOTE: This is different from <see cref="TrackerTransformType"/> used by <see cref="PlayerTracker"/> for supported types of tracking Transforms
     /// </remarks>
     public enum TrackerType
     {

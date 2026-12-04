@@ -4,19 +4,19 @@ using Varneon.VUdon.Editors.Editor;
 
 namespace Varneon.VUdon.PlayerTracker.Editor
 {
-    [CustomEditor(typeof(ConfigurablePlayerTracker))]
-    public class ConfigurablePlayerTrackerEditor : InspectorBase
+    [CustomEditor(typeof(PlayerTracker))]
+    public class PlayerTrackerEditor : InspectorBase
     {
         [SerializeField]
         private Texture2D headerIcon;
 
-        private ConfigurablePlayerTracker tracker;
+        private PlayerTracker tracker;
 
-        protected override string PersistenceKey => "Varneon/VUdon/PlayerTracker/ConfigurablePlayerTracker/Editor/Foldouts";
+        protected override string PersistenceKey => "Varneon/VUdon/PlayerTracker/PlayerTracker/Editor/Foldouts";
 
         protected override InspectorHeader Header => new InspectorHeaderBuilder()
             .WithIcon(headerIcon)
-            .WithTitle("VUdon - Configurable Player Tracker")
+            .WithTitle("VUdon - Player Tracker")
             .WithDescription("Configurable drag & drop player tracking solution for adding physical interactions for worlds")
             .WithURL("GitHub", "https://github.com/Varneon/VUdon-PlayerTracker")
             .Build();
@@ -61,7 +61,7 @@ namespace Varneon.VUdon.PlayerTracker.Editor
 
         protected override void OnEnable()
         {
-            tracker = (ConfigurablePlayerTracker)target;
+            tracker = (PlayerTracker)target;
 
             base.OnEnable();
 

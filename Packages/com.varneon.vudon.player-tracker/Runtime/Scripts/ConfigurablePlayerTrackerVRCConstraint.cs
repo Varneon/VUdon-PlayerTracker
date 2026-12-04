@@ -4,9 +4,9 @@ using VRC.Dynamics;
 
 namespace Varneon.VUdon.PlayerTracker
 {
-    [AddComponentMenu("VUdon/Player Tracker/Configurable Player Tracker VRCConstraint")]
+    [AddComponentMenu("VUdon/Player Tracker/Player Tracker VRCConstraint")]
     [ExcludeFromPreset]
-    public class ConfigurablePlayerTrackerVRCConstraint : MonoBehaviour
+    public class PlayerTrackerVRCConstraint : MonoBehaviour
     {
         public VRCConstraintBase Constraint;
 

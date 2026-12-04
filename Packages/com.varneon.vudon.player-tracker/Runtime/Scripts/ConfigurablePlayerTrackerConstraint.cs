@@ -4,9 +4,9 @@ using UnityEngine.Serialization;
 
 namespace Varneon.VUdon.PlayerTracker
 {
-    [AddComponentMenu("VUdon/Player Tracker/Configurable Player Tracker Constraint")]
+    [AddComponentMenu("VUdon/Player Tracker/Player Tracker Constraint")]
     [ExcludeFromPreset]
-    public class ConfigurablePlayerTrackerConstraint : MonoBehaviour
+    public class PlayerTrackerConstraint : MonoBehaviour
     {
         public IConstraint Constraint
         {

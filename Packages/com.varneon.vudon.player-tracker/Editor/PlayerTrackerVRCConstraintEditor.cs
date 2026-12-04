@@ -3,8 +3,8 @@ using UnityEngine;
 
 namespace Varneon.VUdon.PlayerTracker.Editor
 {
-    [CustomEditor(typeof(ConfigurablePlayerTrackerVRCConstraint))]
-    public class ConfigurablePlayerTrackerVRCConstraintEditor : UnityEditor.Editor
+    [CustomEditor(typeof(PlayerTrackerVRCConstraint))]
+    public class PlayerTrackerVRCConstraintEditor : UnityEditor.Editor
     {
         private static GUIContent helpBoxContent, assignTrackerButtonContent;
 
@@ -28,27 +28,27 @@ namespace Varneon.VUdon.PlayerTracker.Editor
 
         private void TryAlignTransformToTracker()
         {
-            ConfigurablePlayerTrackerVRCConstraint constraint = (ConfigurablePlayerTrackerVRCConstraint)target;
+            PlayerTrackerVRCConstraint constraint = (PlayerTrackerVRCConstraint)target;
 
             if (constraint.Constraint == null)
             {
-                Debug.LogError("[<color=#ABC>VUdon</color>][<color=#FF9600>ConfigurablePlayerTracker</color>] Constraint hasn't been assigned to ConfigurablePlayerTrackerVRCConstraint!", constraint.gameObject);
+                Debug.LogError("[<color=#ABC>VUdon</color>][<color=#FF9600>PlayerTracker</color>] Constraint hasn't been assigned to PlayerTrackerVRCConstraint!", constraint.gameObject);
 
                 return;
             }
 
-            ConfigurablePlayerTracker playerTracker = FindObjectOfType<ConfigurablePlayerTracker>(true);
+            PlayerTracker playerTracker = FindObjectOfType<PlayerTracker>(true);
 
             if (playerTracker == null)
             {
-                Debug.LogWarning("Couldn't find ConfigurablePlayerTracker in the scene!");
+                Debug.LogWarning("Couldn't find PlayerTracker in the scene!");
 
                 return;
             }
 
             if (!playerTracker.TryGetTracker(constraint.TrackerType, out Transform trackerTransform))
             {
-                Debug.LogWarning("Couldn't get the tracker Transform from ConfigurablePlayerTracker!");
+                Debug.LogWarning("Couldn't get the tracker Transform from PlayerTracker!");
 
                 return;
             }

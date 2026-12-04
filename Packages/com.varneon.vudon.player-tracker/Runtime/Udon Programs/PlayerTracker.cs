@@ -19,7 +19,7 @@ namespace Varneon.VUdon.PlayerTracker
     [DisallowMultipleComponent]
     [DefaultExecutionOrder(-100000000)] // Noclip + 900000000
     [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
-    public class ConfigurablePlayerTracker : PlayerScaleUtility.Abstract.PlayerScaleCallbackReceiver
+    public class PlayerTracker : PlayerScaleUtility.Abstract.PlayerScaleCallbackReceiver
     {
         [Tooltip("Should the player's head be tracked and tracker transform to be aligned to the same orientation")]
         [FoldoutHeader("Head")]
@@ -243,7 +243,7 @@ namespace Varneon.VUdon.PlayerTracker
             BONE_LEFT_INDEX_DISTAL = HumanBodyBones.LeftIndexDistal,
             BONE_RIGHT_INDEX_DISTAL = HumanBodyBones.RightIndexDistal;
 
-        private const string LOG_PREFIX = "[<color=#ABC>VUdon</color>][<color=#FF9600>ConfigurablePlayerTracker</color>] ";
+        private const string LOG_PREFIX = "[<color=#ABC>VUdon</color>][<color=#FF9600>PlayerTracker</color>] ";
 
         /// <summary>
         /// How long should the tracker visualizers stay visible after recalibrating
@@ -618,7 +618,7 @@ namespace Varneon.VUdon.PlayerTracker
                 case TrackerTransformType.FootLeft: tracker = leftFootTracker; break;
                 case TrackerTransformType.FootRight: tracker = rightFootTracker; break;
                 default:
-                    Debug.LogWarningFormat("{0}TrackingTransformType '<color=#FEDCBA>{1}</color>' is not compatible with ConfigurablePlayerTracker!", LOG_PREFIX, type);
+                    Debug.LogWarningFormat("{0}TrackingTransformType '<color=#FEDCBA>{1}</color>' is not compatible with PlayerTracker!", LOG_PREFIX, type);
                     tracker = null;
                     break;
             }
@@ -748,7 +748,7 @@ namespace Varneon.VUdon.PlayerTracker
         [UnityEditor.Callbacks.PostProcessScene(-1)]
         private static void InitializeTrackersOnBuild()
         {
-            foreach (ConfigurablePlayerTracker tracker in FindObjectsByType<ConfigurablePlayerTracker>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            foreach (PlayerTracker tracker in FindObjectsByType<PlayerTracker>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             {
                 tracker.InitializeOnBuild();
             }

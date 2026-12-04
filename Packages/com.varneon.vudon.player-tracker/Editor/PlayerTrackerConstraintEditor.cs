@@ -4,8 +4,8 @@ using UnityEngine.Animations;
 
 namespace Varneon.VUdon.PlayerTracker.Editor
 {
-    [CustomEditor(typeof(ConfigurablePlayerTrackerConstraint))]
-    public class ConfigurablePlayerTrackerConstraintEditor : UnityEditor.Editor
+    [CustomEditor(typeof(PlayerTrackerConstraint))]
+    public class PlayerTrackerConstraintEditor : UnityEditor.Editor
     {
         private static GUIContent helpBoxContent, assignTrackerButtonContent;
 
@@ -29,27 +29,27 @@ namespace Varneon.VUdon.PlayerTracker.Editor
 
         private void TryAlignTransformToTracker()
         {
-            ConfigurablePlayerTrackerConstraint constraint = (ConfigurablePlayerTrackerConstraint)target;
+            PlayerTrackerConstraint constraint = (PlayerTrackerConstraint)target;
 
             if (constraint.Constraint == null)
             {
-                Debug.LogError("[<color=#ABC>VUdon</color>][<color=#FF9600>ConfigurablePlayerTracker</color>] Constraint hasn't been assigned to ConfigurablePlayerTrackerConstraint!", constraint.gameObject);
+                Debug.LogError("[<color=#ABC>VUdon</color>][<color=#FF9600>PlayerTracker</color>] Constraint hasn't been assigned to PlayerTrackerConstraint!", constraint.gameObject);
 
                 return;
             }
 
-            ConfigurablePlayerTracker playerTracker = FindObjectOfType<ConfigurablePlayerTracker>(true);
+            PlayerTracker playerTracker = FindObjectOfType<PlayerTracker>(true);
 
             if (playerTracker == null)
             {
-                Debug.LogWarning("Couldn't find ConfigurablePlayerTracker in the scene!");
+                Debug.LogWarning("Couldn't find PlayerTracker in the scene!");
 
                 return;
             }
 
             if (!playerTracker.TryGetTracker(constraint.TrackerType, out Transform trackerTransform))
             {
-                Debug.LogWarning("Couldn't get the tracker Transform from ConfigurablePlayerTracker!");
+                Debug.LogWarning("Couldn't get the tracker Transform from PlayerTracker!");
 
                 return;
             }

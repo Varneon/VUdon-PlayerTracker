@@ -1902,7 +1902,7 @@ GameObject:
   - component: {fileID: 8260845460211881563}
   - component: {fileID: 8260845460211881562}
   m_Layer: 0
-  m_Name: ConfigurablePlayerTracker
+  m_Name: PlayerTracker
   m_TagString: Untagged
   m_Icon: {fileID: 2800000, guid: c6cd22381b4117b4d935c0f82a455276, type: 3}
   m_NavMeshLayer: 0
@@ -1984,6 +1984,7 @@ MonoBehaviour:
   leftFootCollisionProxy: {fileID: 2176298901658410399}
   logger: {fileID: 0}
   visualizers: []
+  smoothHeadRotation: 0
   leftIndexCollider: {fileID: 0}
   rightIndexCollider: {fileID: 0}
   leftKnuckleCollider: {fileID: 0}

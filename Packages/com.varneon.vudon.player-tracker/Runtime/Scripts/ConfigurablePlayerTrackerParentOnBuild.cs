@@ -2,10 +2,10 @@
 
 namespace Varneon.VUdon.PlayerTracker
 {
-    [AddComponentMenu("VUdon/Player Tracker/Configurable Player Tracker Parent On Build")]
+    [AddComponentMenu("VUdon/Player Tracker/Player Tracker Parent On Build")]
     [DisallowMultipleComponent]
     [ExcludeFromPreset]
-    public class ConfigurablePlayerTrackerParentOnBuild : MonoBehaviour
+    public class PlayerTrackerParentOnBuild : MonoBehaviour
     {
         public TrackerTransformType Tracker;
 
