@@ -17,7 +17,7 @@ namespace Varneon.VUdon.PlayerTracker.Editor
         protected override InspectorHeader Header => new InspectorHeaderBuilder()
             .WithIcon(headerIcon)
             .WithTitle("VUdon - Player Tracker")
-            .WithDescription("Configurable drag & drop player tracking solution for adding physical interactions for worlds")
+            .WithDescription("Configurable drag & drop player tracking solution")
             .WithURL("GitHub", "https://github.com/Varneon/VUdon-PlayerTracker")
             .Build();
 
