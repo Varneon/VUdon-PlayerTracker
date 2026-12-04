@@ -1,9 +1,8 @@
 ﻿using JetBrains.Annotations;
 using System.Linq;
 using UnityEditor.Callbacks;
-using UnityEngine.Animations;
-using UnityEngine.SceneManagement;
 using UnityEngine;
+using UnityEngine.Animations;
 
 namespace Varneon.VUdon.PlayerTracker.Editor
 {
@@ -37,7 +36,25 @@ namespace Varneon.VUdon.PlayerTracker.Editor
                     continue;
                 }
 
-                constraint.Constraint.AddSource(new ConstraintSource() { sourceTransform = tracker, weight = constraint.Weight });
+                bool sourceExists = false;
+
+                // Skip adding the constraint source if it has already been added
+                for (int i = 0; i < constraint.Constraint.sourceCount; i++)
+                {
+                    ConstraintSource source = constraint.Constraint.GetSource(i);
+
+                    if (source.sourceTransform == tracker)
+                    {
+                        sourceExists = true;
+
+                        break;
+                    }
+                }
+
+                if (!sourceExists)
+                {
+                    constraint.Constraint.AddSource(new ConstraintSource() { sourceTransform = tracker, weight = constraint.Weight });
+                }
 
                 Object.DestroyImmediate(constraint);
             }
@@ -57,6 +74,14 @@ namespace Varneon.VUdon.PlayerTracker.Editor
                 {
                     Debug.LogErrorFormat(constraint.gameObject, "[<color=#ABC>VUdon</color>][<color=#FF9600>PlayerTracker</color>] Unable to get tracker of type '<color=#FEDCBA>{0}</color>' from PlayerTracker!", constraint.TrackerType);
 
+                    Object.DestroyImmediate(constraint);
+
+                    continue;
+                }
+
+                // Skip adding the constraint source if it has already been added
+                if (constraint.Constraint.Sources.Any(s => s.SourceTransform == tracker))
+                {
                     Object.DestroyImmediate(constraint);
 
                     continue;
