@@ -13,13 +13,11 @@ namespace Varneon.VUdon.PlayerTracker.Editor
         [PostProcessScene(-1)]
         private static void PostProcessPlayerTrackerOnBuild()
         {
-            GameObject[] sceneRoots = SceneManager.GetActiveScene().GetRootGameObjects();
-
-            PlayerTracker playerTracker = sceneRoots.SelectMany(r => r.GetComponentsInChildren<PlayerTracker>(true)).FirstOrDefault();
+            PlayerTracker playerTracker = Object.FindObjectOfType<PlayerTracker>(true);
 
             if (playerTracker == null) { return; }
 
-            foreach (PlayerTrackerConstraint constraint in sceneRoots.SelectMany(r => r.GetComponentsInChildren<PlayerTrackerConstraint>(true)))
+            foreach (PlayerTrackerConstraint constraint in Object.FindObjectsByType<PlayerTrackerConstraint>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             {
                 if (constraint.Constraint == null)
                 {
@@ -44,7 +42,7 @@ namespace Varneon.VUdon.PlayerTracker.Editor
                 Object.DestroyImmediate(constraint);
             }
 
-            foreach (PlayerTrackerVRCConstraint constraint in sceneRoots.SelectMany(r => r.GetComponentsInChildren<PlayerTrackerVRCConstraint>(true)))
+            foreach (PlayerTrackerVRCConstraint constraint in Object.FindObjectsByType<PlayerTrackerVRCConstraint>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             {
                 if (constraint.Constraint == null)
                 {
@@ -69,7 +67,7 @@ namespace Varneon.VUdon.PlayerTracker.Editor
                 Object.DestroyImmediate(constraint);
             }
 
-            foreach (PlayerTrackerParentOnBuild constraint in sceneRoots.SelectMany(r => r.GetComponentsInChildren<PlayerTrackerParentOnBuild>(true)))
+            foreach (PlayerTrackerParentOnBuild constraint in Object.FindObjectsByType<PlayerTrackerParentOnBuild>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             {
                 if (!playerTracker.TryGetTracker(constraint.Tracker, out Transform tracker))
                 {
