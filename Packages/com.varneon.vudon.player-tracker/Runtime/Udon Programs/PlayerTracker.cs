@@ -574,13 +574,6 @@ namespace Varneon.VUdon.PlayerTracker
             tracker.SetPositionAndRotation(extrapolatedDistal, Quaternion.LookRotation(extrapolatedDistal - intermediate));
         }
 
-        private void SetGameObjectActive(Component component, bool active)
-        {
-            if(component == null) { return; }
-
-            component.gameObject.SetActive(active);
-        }
-
         private void EnableVisualizers()
         {
             avatarChangeCount++;
