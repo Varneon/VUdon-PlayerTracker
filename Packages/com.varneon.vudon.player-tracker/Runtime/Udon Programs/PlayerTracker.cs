@@ -220,6 +220,7 @@ namespace Varneon.VUdon.PlayerTracker
             leftFootPhysicsCollider,
             rightFootPhysicsCollider;
 
+        [SerializeField, HideInInspector]
         private SphereCollider headCollider;
 
         private int
@@ -745,6 +746,7 @@ namespace Varneon.VUdon.PlayerTracker
             }
         }
 
+        [UsedImplicitly]
         [UnityEditor.Callbacks.PostProcessScene(-1)]
         private static void InitializeTrackersOnBuild()
         {
