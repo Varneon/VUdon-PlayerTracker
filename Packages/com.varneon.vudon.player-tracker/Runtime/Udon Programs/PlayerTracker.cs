@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.Serialization;
 using Varneon.VUdon.Editors;
 using Varneon.VUdon.Logger.Abstract;
+using VRC.SDK3.Dynamics.Contact.Components;
 using VRC.SDKBase;
 
 namespace Varneon.VUdon.PlayerTracker
@@ -222,6 +223,16 @@ namespace Varneon.VUdon.PlayerTracker
 
         [SerializeField, HideInInspector]
         private SphereCollider headCollider;
+
+        [SerializeField, HideInInspector]
+        private VRCContactSender
+            headContactSender,
+            leftIndexContactSender,
+            rightIndexContactSender,
+            leftKnuckleContactSender,
+            rightKnuckleContactSender,
+            leftFootContactSender,
+            rightFootContactSender;
 
         private int
             avatarChangeCount,
@@ -494,8 +505,8 @@ namespace Varneon.VUdon.PlayerTracker
 
                 Log("Apply Index Finger Collider Properties");
 
-                ApplyColliderProperties(leftIndexCollider, fingerRadius, leftDistance * 2f, visualizers[1]);
-                ApplyColliderProperties(rightIndexCollider, fingerRadius, rightDistance * 2f, visualizers[2]);
+                ApplyColliderProperties(leftIndexCollider, fingerRadius, leftDistance * 2f, leftIndexContactSender, visualizers[1]);
+                ApplyColliderProperties(rightIndexCollider, fingerRadius, rightDistance * 2f, rightIndexContactSender, visualizers[2]);
             }
 
             if (trackKnuckles)
@@ -505,8 +516,8 @@ namespace Varneon.VUdon.PlayerTracker
 
                 Log("Apply Knuckle Collider Properties");
 
-                ApplyColliderProperties(leftKnuckleCollider, fingerRadius * 2f, leftDistance, visualizers[3]);
-                ApplyColliderProperties(rightKnuckleCollider, fingerRadius * 2f, rightDistance, visualizers[4]);
+                ApplyColliderProperties(leftKnuckleCollider, fingerRadius * 2f, leftDistance, leftKnuckleContactSender, visualizers[3]);
+                ApplyColliderProperties(rightKnuckleCollider, fingerRadius * 2f, rightDistance, rightKnuckleContactSender, visualizers[4]);
 
                 if (physicalKnuckles)
                 {
@@ -524,8 +535,8 @@ namespace Varneon.VUdon.PlayerTracker
 
                 Log("Apply Foot Collider Properties");
 
-                ApplyColliderProperties(leftFootCollider, footRadius, leftDistance, visualizers[5]);
-                ApplyColliderProperties(rightFootCollider, footRadius, rightDistance, visualizers[6]);
+                ApplyColliderProperties(leftFootCollider, footRadius, leftDistance, leftFootContactSender, visualizers[5]);
+                ApplyColliderProperties(rightFootCollider, footRadius, rightDistance, rightFootContactSender, visualizers[6]);
 
                 if (physicalFeet)
                 {
@@ -537,9 +548,13 @@ namespace Varneon.VUdon.PlayerTracker
             if (trackHead && headCollider)
             {
                 float radius = newPlayerScale * 0.1f;
+                Vector3 center = new Vector3(0f, -0.02f, -0.08f) * newPlayerScale;
 
                 headCollider.radius = radius;
-                headCollider.center = new Vector3(0f, -0.02f, -0.08f) * newPlayerScale;
+                headCollider.center = center;
+
+                headContactSender.radius = radius;
+                headContactSender.position = center;
 
                 visualizers[0].widthMultiplier = radius * 2f;
             }
@@ -547,7 +562,7 @@ namespace Varneon.VUdon.PlayerTracker
             EnableVisualizers();
         }
 
-        private static void ApplyColliderProperties(CapsuleCollider collider, float radius, float distance, LineRenderer visualizer = null)
+        private static void ApplyColliderProperties(CapsuleCollider collider, float radius, float distance, VRCContactSender contactSender = null, LineRenderer visualizer = null)
         {
             float diameter = radius * 2f;
 
@@ -560,11 +575,19 @@ namespace Varneon.VUdon.PlayerTracker
                 visualizer.SetPosition(1, distanceZVector);
             }
 
+            float height = distance + diameter;
+            Vector3 center = distanceZVector / 2f;
+
             collider.radius = radius;
-
             collider.height = distance + diameter;
+            collider.center = center;
 
-            collider.center = distanceZVector / 2f;
+            if (contactSender)
+            {
+                contactSender.radius = radius;
+                contactSender.height = height;
+                contactSender.position = center;
+            }
         }
 
         private static void CalculateFingerTracker(Transform tracker, Vector3 intermediate, Vector3 distal, Quaternion curlAngle)
@@ -663,6 +686,7 @@ namespace Varneon.VUdon.PlayerTracker
                 smoothHeadRotation = HeadProxyRotationSmoothing && headTrackerSmoothedProxy != null;
 
                 headCollider = headTracker.GetComponent<SphereCollider>();
+                headContactSender = headTracker.GetComponent<VRCContactSender>();
 
                 if (!headTriggersInteractions)
                 {
@@ -670,6 +694,7 @@ namespace Varneon.VUdon.PlayerTracker
                     DestroyImmediate(headTracker.GetComponent<Collider>());
                     DestroyImmediate(headTracker.GetComponent<Rigidbody>());
                     DestroyImmediate(headTracker.GetComponent<LineRenderer>());
+                    DestroyImmediate(headTracker.GetComponent<VRCContactSender>());
                 }
             }
             else
@@ -687,6 +712,8 @@ namespace Varneon.VUdon.PlayerTracker
             {
                 leftIndexCollider = leftIndexFingerTracker.GetComponent<CapsuleCollider>();
                 rightIndexCollider = rightIndexFingerTracker.GetComponent<CapsuleCollider>();
+                leftIndexContactSender = leftIndexFingerTracker.GetComponent<VRCContactSender>();
+                rightIndexContactSender = rightIndexFingerTracker.GetComponent<VRCContactSender>();
             }
             else
             {
@@ -698,6 +725,8 @@ namespace Varneon.VUdon.PlayerTracker
             {
                 leftKnuckleCollider = leftKnuckleTracker.GetComponent<CapsuleCollider>();
                 rightKnuckleCollider = rightKnuckleTracker.GetComponent<CapsuleCollider>();
+                leftKnuckleContactSender = leftKnuckleTracker.GetComponent<VRCContactSender>();
+                rightKnuckleContactSender = leftKnuckleTracker.GetComponent<VRCContactSender>();
             }
             else
             {
@@ -720,6 +749,8 @@ namespace Varneon.VUdon.PlayerTracker
             {
                 leftFootCollider = leftFootTracker.GetComponent<CapsuleCollider>();
                 rightFootCollider = rightFootTracker.GetComponent<CapsuleCollider>();
+                leftFootContactSender = leftFootTracker.GetComponent<VRCContactSender>();
+                rightFootContactSender = rightFootTracker.GetComponent<VRCContactSender>();
             }
             else
             {
